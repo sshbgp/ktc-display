@@ -55,6 +55,8 @@ Set `KTC_DISPLAY_NO_NVAPI=1` to test the normal Windows route on a PC with an NV
 2. Check that changing it from the PC works, and that the monitor keeps the new value.
 3. Add it to `src/ddc/codes.rs` and `src/menu/tree.rs`, and say in the pull request which model you
    tested.
+4. If you tested a whole monitor, add a page for it in `docs/monitors/`, like the one for the
+   [KTC H25X7](docs/monitors/ktc-h25x7.md).
 
 Do not try unknown codes at random, because some start firmware updates. Never remove a code from
 `NEVER_WRITE`.

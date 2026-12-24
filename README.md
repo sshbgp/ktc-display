@@ -6,7 +6,8 @@
 
 **Your monitor's menu, on your keyboard and mouse.**
 
-A small, fast Windows app for KTC gaming monitors and other DDC/CI monitors.
+A small, fast Windows app for the [KTC H25X7](docs/monitors/ktc-h25x7.md), other KTC gaming monitors
+and other DDC/CI monitors.
 
 [![CI](https://github.com/sshbgp/ktc-display/actions/workflows/ci.yml/badge.svg)](https://github.com/sshbgp/ktc-display/actions/workflows/ci.yml)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-C400CC)
@@ -81,7 +82,7 @@ you added.
 
 | Monitor | Status |
 | --- | --- |
-| KTC H25X7 | Developed and tested on this model |
+| [**KTC H25X7**](docs/monitors/ktc-h25x7.md) | Developed and tested on this model. See its [full guide and code list](docs/monitors/ktc-h25x7.md) |
 | Other KTC monitors | Should work, but codes can differ between models |
 | Other DDC/CI monitors | Standard settings only |
 
