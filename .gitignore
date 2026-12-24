@@ -1,0 +1,6 @@
+/target
+# Icons for your own builds that may not be published
+/private
+# Settings the app saves next to itself
+original_*.txt
+learned_*.txt

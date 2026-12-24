@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - name: Check that the tag matches Cargo.toml
+        run: grep -qx "version = \"${TAG#v}\"" Cargo.toml
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - name: Publish the program and its checksum
+        run: |
+          cd target/release
+          sha256sum ktc-display.exe > ktc-display.exe.sha256
+          {
+            echo "Download \`ktc-display.exe\` below and open it. There is nothing to install."
+            echo
+            echo "What changed: [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/CHANGELOG.md)"
+            echo
+            echo "SHA-256: \`$(cut -c1-64 ktc-display.exe.sha256)\`"
+          } > notes.md
+          gh release create "$TAG" ktc-display.exe ktc-display.exe.sha256 --repo "$GITHUB_REPOSITORY" --title "KTC Display ${TAG#v}" --notes-file notes.md
