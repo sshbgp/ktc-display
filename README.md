@@ -28,7 +28,7 @@ A small, fast Windows app for KTC gaming monitors and other DDC/CI monitors.
 
 ## Features
 
-- **Every setting in one place.** Brightness, contrast, sharpness, colours, input, volume and
+- **Your settings in one place.** Brightness, contrast, sharpness, colours, input, volume and
   presets.
 - **Made for gaming.** Picture mode, overdrive, FreeSync, HDR, black equalizer, crosshair, FPS
   counter and game timer on KTC monitors.
